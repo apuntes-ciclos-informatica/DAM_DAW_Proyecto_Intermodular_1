@@ -89,6 +89,26 @@ const s3Sidebar: DefaultTheme.SidebarItem[] = [
   },
 ]
 
+// ── Sesión 3 · Requisitos──────────────────────────────────
+const s4Items: DefaultTheme.SidebarItem[] = [
+  { text: 'Inicio', link: '/contenidos/' },
+  { text: '1. Requisitos', link: '/contenidos/capitulo-1-requisitos' },
+  { text: '2. Historias de usuario', link: '/contenidos/capitulo-2-historias-usuario' },
+  { text: '3. Criterios de aceptación', link: '/contenidos/capitulo-3-criterios-aceptacion' },
+  { text: '4. Estimación', link: '/contenidos/capitulo-4-estimacion' },
+  { text: '5. Invest', link: '/contenidos/capitulo-5-invest' },
+  { text: '6. Priorización', link: '/contenidos/capitulo-6-priorizacion' },
+  { text: '7. Casos vs historias', link: '/contenidos/capitulo-7-casos-vs-historias' },
+]
+
+const s4Sidebar: DefaultTheme.SidebarItem[] = [
+  {
+    text: 'Requisitos',
+    collapsed: false,
+    items: s4Items,
+  },
+]
+
 // ============================================================================
 // 2. REGISTRO DE UNIDADES
 // ============================================================================
@@ -126,7 +146,7 @@ export const UNITS: Record<string, UnitConfig> = {
     title: 'Proyecto Intermodular I',
     fullTitle: 'Proyecto intermodular I',
     siteTitle: 'Proyecto </br>intermodular I',
-    icon: '🏠',
+    icon: '',
     navbar: [{ text: 'Guía Didáctica', link: '/' }],
     sidebar: []
   },
@@ -137,7 +157,7 @@ export const UNITS: Record<string, UnitConfig> = {
     title: 'Sesión 1',
     fullTitle: 'Sesión 1 · Fundamentos del Project Management',
     siteTitle: 'Proyecto </br>intermodular I',
-    icon: '📋',
+    icon: '',
     navbar: [{ text: 'Guía Didáctica', link: '/' }],
     sidebar: s1Sidebar
   },
@@ -148,7 +168,7 @@ export const UNITS: Record<string, UnitConfig> = {
     title: 'Sesión 2',
     fullTitle: 'Sesión 2 · Comunicación verbal y no verbal',
     siteTitle: 'Proyecto </br>intermodular I',
-    icon: '🏃',
+    icon: '',
     navbar: [{ text: 'Guía Didáctica', link: '/' }],
     sidebar: s2Sidebar
   },
@@ -159,9 +179,20 @@ export const UNITS: Record<string, UnitConfig> = {
     title: 'Sesión 3',
     fullTitle: 'Sesión 3 · Metodologías Ágiles. Scrum',
     siteTitle: 'Proyecto </br>intermodular I',
-    icon: '🏃',
+    icon: '',
     navbar: [{ text: 'Guía Didáctica', link: '/' }],
     sidebar: s3Sidebar
+  },
+
+  S4: {
+    id: 'S4',
+    code: 's4',         // → archivos en src/s4/
+    title: 'Sesión 4',
+    fullTitle: 'Sesión 4 · Requisitos. Historias de usuario',
+    siteTitle: 'Proyecto </br>intermodular I',
+    icon: '',
+    navbar: [{ text: 'Guía Didáctica', link: '/' }],
+    sidebar: s4Sidebar
   },
 
 }
@@ -188,9 +219,11 @@ export function getUnitByCode(code: string): UnitConfig | undefined {
 const S1 = { text: 'S1 — Fundamentos del Project Management', link: '/s1/contenidos/' }
 const S2 = { text: 'S2 — Comunicación verbal y no verbal', link: '/s2/contenidos/' }
 const S3 = { text: 'S3 — Metodologías Ágiles. Scrum', link: '/s3/contenidos/' }
+const S4 = { text: 'S4 — Requisitos. Historias de usuario', link: '/s4/contenidos/' }
 
 export const unitNavbars: Record<string, NavGroup[]> = {
   s1: [{ text: 'Sesiones', items: [S1] }],
   s2: [{ text: 'Sesiones', items: [S1, S2] }],
   s3: [{ text: 'Sesiones', items: [S1, S2, S3] }],
+  s4: [{ text: 'Sesiones', items: [S1, S2, S3, S4] }],
 }
